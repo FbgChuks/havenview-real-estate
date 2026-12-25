@@ -1,16 +1,206 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HavenView Realty — Homes across Lagos and Abuja</title><meta name="description" content="HavenView Realty: Homes across Lagos and Abuja. Verified listings, honest guidance and viewing tours arranged around your schedule.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2314532d'/><text x='50' y='65' font-size='42' text-anchor='middle' fill='white' font-family='Georgia'>HR</text></svg>">
-<link rel="stylesheet" href="styles.css"></head><body>
-<a class="skip" href="#main">Skip to content</a>
-<header><a class="logo" href="#">HavenView Realty</a><nav aria-label="Main"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button id="navBtn" aria-label="Menu">☰</button></header>
-<main id="main">
-<section class="hero"><p class="eyebrow">Homes across Lagos and Abuja</p><h1>Find a home that fits your life.</h1><p>Verified listings, honest guidance and viewing tours arranged around your schedule.</p><a class="btn" href="#services">Book a viewing</a></section>
-<section id="services"><h2>What we do</h2><div class="grid"><article class="card"><h3>Buy</h3><p>Verified homes with title checks before you commit.</p></article><article class="card"><h3>Rent</h3><p>Apartments and duplexes with transparent service charges.</p></article><article class="card"><h3>Manage</h3><p>Rent collection, maintenance and tenant screening for landlords.</p></article></div></section>
-<section id="listings"><h2>Listings</h2><label>Search<input id="q" type="search" placeholder="Lekki, duplex, 4 bed"></label><label>Type<select id="type"><option value="all">All types</option><option>duplex</option><option>apartment</option><option>bungalow</option></select></label><div id="grid" class="grid"></div></section>
-<section id="viewing"><h2>Book a viewing</h2><form id="bookForm" novalidate><label>Name<input name="name" required></label><label>Phone<input name="phone" required></label><label>Preferred date<input type="date" name="date" required></label><button class="btn">Request viewing</button><p class="msg" role="status"></p></form></section>
-<section id="about"><h2>About HavenView Realty</h2><p>We are a Lagos-based team focused on clear communication, fair pricing and reliable follow-through. Every enquiry gets a named contact and a written next step.</p></section>
-<section id="contact"><h2>Contact</h2><p>Email: <a href="mailto:hello@havenview.example">hello@havenview.example</a><br>Phone: +234 800 555 0104<br>Open Monday to Saturday, 9am to 6pm.</p></section>
-</main><footer><p>© 2026 HavenView Realty. All rights reserved.</p></footer>
-<script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HavenView Realty — Homes across Lagos and Abuja</title>
+<meta name="description" content="HavenView Realty helps you buy, rent and manage exceptional homes across Lagos and Abuja. Search verified listings, book a viewing and plan your mortgage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230e3b2e'/%3E%3Cpath d='M14 34 32 18l18 16' fill='none' stroke='%23c9a35c' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M22 32v16h20V32' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#listings">Skip to listings</a>
+<header class="topbar"><div class="wrap topbar-in">
+<p>Lekki Phase 1 · Ikoyi · Abuja</p>
+<p class="top-contact"><a href="tel:+2348005550140">+234 800 555 0140</a><span aria-hidden="true">·</span><a href="mailto:hello@havenview.example">hello@havenview.example</a></p>
+</div></header>
+<header class="nav" id="nav"><div class="wrap nav-in">
+<a class="brand" href="#top" aria-label="HavenView Realty home">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0e3b2e"/><path d="M14 34 32 18l18 16" fill="none" stroke="#c9a35c" stroke-width="5" stroke-linecap="round"/><path d="M22 32v16h20V32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+<span>Haven<em>View</em><small>REALTY</small></span></a>
+<nav class="nav-links" aria-label="Main">
+<a href="#listings">Buy</a><a href="#listings" data-mode-link="rent">Rent</a><a href="#areas">Areas</a>
+<a href="#services">Services</a><a href="#agents">Agents</a><a href="#calculator">Mortgage</a></nav>
+<div class="nav-actions">
+<button class="saved-btn" id="savedBtn" type="button" aria-label="Saved homes">♥ <span id="savedCount">0</span></button>
+<a class="btn btn-brass" href="#viewing">Book a viewing</a>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+</div></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+<a href="#listings">Buy</a><a href="#areas">Areas</a><a href="#services">Services</a>
+<a href="#agents">Agents</a><a href="#calculator">Mortgage calculator</a><a href="#viewing">Book a viewing</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+<img class="hero-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000&q=80&auto=format&fit=crop" alt="Contemporary luxury home with pool at dusk">
+<div class="hero-shade"></div>
+<div class="wrap hero-in">
+<p class="eyebrow light">Lagos · Abuja · Verified listings</p>
+<h1>Find the home<br>your life <em>fits into.</em></h1>
+<p class="hero-sub">Hand-checked homes in the neighbourhoods people actually ask for, with honest pricing, clear title status and an agent who picks up the phone.</p>
+<form class="search-card" id="searchForm" aria-label="Search homes">
+<div class="mode-tabs" role="tablist" aria-label="Buy or rent">
+<button type="button" role="tab" aria-selected="true" class="mode-tab active" data-mode="buy">Buy</button>
+<button type="button" role="tab" aria-selected="false" class="mode-tab" data-mode="rent">Rent</button>
+</div>
+<div class="search-grid">
+<label>Keyword<input type="search" id="fKeyword" placeholder="Pool, duplex, serviced…"></label>
+<label>Location<select id="fLocation"><option value="">All locations</option><option>Ikoyi</option><option>Lekki Phase 1</option><option>Victoria Island</option><option>Ajah</option><option>Ikeja GRA</option><option>Maitama, Abuja</option><option>Asokoro, Abuja</option></select></label>
+<label>Type<select id="fType"><option value="">All types</option><option>Duplex</option><option>Apartment</option><option>Terrace</option><option>Penthouse</option><option>Bungalow</option></select></label>
+<label>Max price<select id="fPrice"><option value="">No maximum</option><option value="50000000">₦50m</option><option value="120000000">₦120m</option><option value="250000000">₦250m</option><option value="600000000">₦600m</option><option value="5000000">Rent ≤ ₦5m/yr</option><option value="15000000">Rent ≤ ₦15m/yr</option></select></label>
+<label>Bedrooms<select id="fBeds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+<button class="btn btn-green search-btn" type="submit">Search homes</button>
+</div>
+<p class="search-note" id="searchNote">Showing homes for sale across Lagos and Abuja.</p>
+</form>
+<dl class="hero-stats">
+<div><dt><span data-count="480">0</span>+</dt><dd>Homes matched</dd></div>
+<div><dt><span data-count="14">0</span></dt><dd>Neighbourhoods covered</dd></div>
+<div><dt><span data-count="96">0</span>%</dt><dd>Listings title-checked</dd></div>
+<div><dt>48 hrs</dt><dd>Typical viewing turnaround</dd></div>
+</dl>
+</div></section>
+
+<section class="section" id="listings"><div class="wrap">
+<div class="section-head">
+<div><p class="eyebrow">Current listings</p><h2>Homes worth<br>your weekend.</h2></div>
+<div class="listing-tools">
+<p class="result-count" id="resultCount" role="status"></p>
+<label class="sort-label">Sort<select id="sortBy"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="beds">Most bedrooms</option><option value="size">Largest</option></select></label>
+<button class="text-btn" id="clearFilters" type="button">Clear filters</button>
+</div></div>
+<div class="cards" id="cards"></div>
+<div class="empty" id="emptyState" hidden>
+<h3>No homes match that search yet.</h3>
+<p>Loosen the price or bedrooms, or tell us what you need and we will watch the market for you.</p>
+<a class="btn btn-green" href="#viewing">Ask an agent to search</a>
+</div>
+</div></section>
+
+<section class="featured"><div class="wrap featured-grid">
+<div class="featured-media">
+<img id="featuredMain" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1400&q=80&auto=format&fit=crop" alt="Featured Ikoyi residence exterior with pool">
+<span class="badge badge-brass">Featured residence</span>
+<div class="thumbs" role="group" aria-label="Featured home photos">
+<button type="button" class="thumb active" data-src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1400&q=80&auto=format&fit=crop" data-alt="Featured Ikoyi residence exterior with pool"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=300&q=70&auto=format&fit=crop" alt=""></button>
+<button type="button" class="thumb" data-src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&q=80&auto=format&fit=crop" data-alt="Open-plan living room with garden view"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=300&q=70&auto=format&fit=crop" alt=""></button>
+<button type="button" class="thumb" data-src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1400&q=80&auto=format&fit=crop" data-alt="Marble bathroom with soaking tub"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=300&q=70&auto=format&fit=crop" alt=""></button>
+<button type="button" class="thumb" data-src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400&q=80&auto=format&fit=crop" data-alt="Chef kitchen with island seating"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=300&q=70&auto=format&fit=crop" alt=""></button>
+</div></div>
+<div class="featured-copy">
+<p class="eyebrow">Ikoyi · Old Ikoyi</p><h2>The Palm Court Residence</h2>
+<p class="featured-price">₦685,000,000 <span>Guide price</span></p>
+<ul class="spec-row"><li>5 beds</li><li>6 baths</li><li>820 sqm</li><li>Pool + gym</li></ul>
+<p>A calm, light-filled family residence behind mature palms: double-height living space, a proper chef kitchen, staff quarters and a garden that earns its keep every weekend. Title documents reviewed and available for your lawyer.</p>
+<ul class="tick-list">
+<li>Certificate of Occupancy, verified at registry</li>
+<li>Full smart-home lighting and inverter backup</li>
+<li>Private viewing slots Thursday to Saturday</li></ul>
+<div class="featured-actions">
+<a class="btn btn-green" href="#viewing" data-book="The Palm Court Residence, Ikoyi">Book a private viewing</a>
+<button class="btn btn-outline" id="featuredSave" type="button">♥ Save home</button>
+</div></div>
+</div></section>
+
+<section class="section" id="areas"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Area guides</p><h2>Know the street<br>before the house.</h2></div>
+<p class="section-lede">Schools, traffic, water, power, resale strength. Tap an area to see homes there right away.</p></div>
+<div class="areas">
+<button type="button" class="area area-tall" data-area="Ikoyi"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1000&q=80&auto=format&fit=crop" alt="Modern Ikoyi home at night" loading="lazy"><span><strong>Ikoyi</strong><small>Old money calm, embassies, top schools</small><em>From ₦450m</em></span></button>
+<button type="button" class="area" data-area="Lekki Phase 1"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1000&q=80&auto=format&fit=crop" alt="Contemporary Lekki home" loading="lazy"><span><strong>Lekki Phase 1</strong><small>Family streets, cafes, quick VI access</small><em>From ₦180m</em></span></button>
+<button type="button" class="area" data-area="Victoria Island"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1000&q=80&auto=format&fit=crop" alt="Victoria Island apartment interior" loading="lazy"><span><strong>Victoria Island</strong><small>Work, dine and live in one postcode</small><em>Rentals from ₦6m/yr</em></span></button>
+<button type="button" class="area" data-area="Ikeja GRA"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1000&q=80&auto=format&fit=crop" alt="Ikeja GRA family house" loading="lazy"><span><strong>Ikeja GRA</strong><small>Big plots, airport-side, mainland value</small><em>From ₦220m</em></span></button>
+<button type="button" class="area" data-area="Maitama, Abuja"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1000&q=80&auto=format&fit=crop" alt="Maitama Abuja residence" loading="lazy"><span><strong>Maitama, Abuja</strong><small>Diplomatic zone, wide quiet avenues</small><em>From ₦380m</em></span></button>
+</div></div></section>
+
+<section class="services" id="services"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow light">What we do</p><h2>Buy, rent, manage.<br>One accountable team.</h2></div></div>
+<div class="service-grid">
+<article><span class="service-num">01</span><h3>Buy with confidence</h3><p>Shortlists that match your brief, title and survey checks before you commit, and negotiation handled by someone who knows the street price.</p><a href="#listings">Browse homes for sale →</a></article>
+<article><span class="service-num">02</span><h3>Rent without drama</h3><p>Serviced apartments and family rentals with verified landlords, clear service charges and move-in support from keys to curtains.</p><a href="#listings" data-mode-link="rent">Browse rentals →</a></article>
+<article><span class="service-num">03</span><h3>Manage from anywhere</h3><p>For diaspora owners: tenant sourcing, rent collection, maintenance reporting and quarterly photo updates you can actually trust.</p><a href="#viewing">Talk to management →</a></article>
+<article><span class="service-num">04</span><h3>Sell at the right price</h3><p>Valuation grounded in recent comparable sales, professional photography and a launch plan that creates competition, not silence.</p><a href="#viewing">Request a valuation →</a></article>
+</div>
+<ol class="process">
+<li><strong>Brief</strong><span>Tell us budget, area and must-haves.</span></li>
+<li><strong>Shortlist</strong><span>Checked homes, honest pros and cons.</span></li>
+<li><strong>View</strong><span>Private slots, video tours if abroad.</span></li>
+<li><strong>Verify</strong><span>Title, survey and charges confirmed.</span></li>
+<li><strong>Keys</strong><span>Completion, handover and aftercare.</span></li>
+</ol>
+</div></section>
+
+<section class="section" id="agents"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Local experts</p><h2>Agents who know<br>every gate man.</h2></div>
+<p class="section-lede">Small team, deep patches. You get one named agent from first viewing to keys.</p></div>
+<div class="agents">
+<article class="agent"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=700&q=80&auto=format&fit=crop" alt="Portrait of senior agent Adaeze" loading="lazy"><div><h3>Adaeze O.</h3><p>Senior Agent · Ikoyi &amp; VI</p><span>12 yrs · 140+ families housed</span></div></article>
+<article class="agent"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=700&q=80&auto=format&fit=crop" alt="Portrait of agent Tunde" loading="lazy"><div><h3>Tunde B.</h3><p>Agent · Lekki &amp; Ajah</p><span>8 yrs · New-build specialist</span></div></article>
+<article class="agent"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=700&q=80&auto=format&fit=crop" alt="Portrait of agent Fatima" loading="lazy"><div><h3>Fatima S.</h3><p>Agent · Abuja</p><span>9 yrs · Maitama &amp; Asokoro</span></div></article>
+<article class="agent"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80&auto=format&fit=crop" alt="Portrait of lettings lead Chidi" loading="lazy"><div><h3>Chidi E.</h3><p>Lettings Lead · Lagos</p><span>7 yrs · Serviced rentals</span></div></article>
+</div></div></section>
+
+<section class="tools" id="calculator"><div class="wrap tools-grid">
+<div class="calc-card">
+<p class="eyebrow">Mortgage planner</p><h2>What does it cost<br>per month?</h2>
+<label>Home price <output id="priceOut"></output><input type="range" id="calcPrice" min="20000000" max="800000000" step="5000000" value="180000000"></label>
+<label>Deposit <output id="depositOut"></output><input type="range" id="calcDeposit" min="5" max="60" step="1" value="20"></label>
+<div class="calc-row">
+<label>Interest rate %<input type="number" id="calcRate" min="1" max="40" step="0.1" value="18"></label>
+<label>Term (years)<input type="number" id="calcYears" min="1" max="30" step="1" value="15"></label>
+</div>
+<div class="calc-result" role="status"><span>Estimated monthly payment</span><strong id="monthlyOut">—</strong><small id="loanOut"></small></div>
+<p class="fineprint">Estimate only, for planning. Final terms depend on lender approval, income checks and property valuation.</p>
+</div>
+<form class="viewing-card" id="viewing" novalidate>
+<p class="eyebrow light">Book a viewing</p><h2>See it in person.</h2>
+<label>Home<select id="vProperty" required></select></label>
+<div class="calc-row">
+<label>Your name<input type="text" id="vName" placeholder="Full name" required></label>
+<label>Phone / WhatsApp<input type="tel" id="vPhone" placeholder="+234 …" required></label>
+</div>
+<div class="calc-row">
+<label>Preferred date<input type="date" id="vDate" required></label>
+<label>Time<select id="vTime"><option>10:00 am</option><option>12:00 pm</option><option>2:00 pm</option><option>4:00 pm</option><option>Video tour instead</option></select></label>
+</div>
+<label>Anything we should know?<textarea id="vNotes" rows="3" placeholder="Buying timeline, questions on title, parking for two cars…"></textarea></label>
+<button class="btn btn-brass btn-wide" type="submit">Request this viewing</button>
+<p class="form-msg" id="viewingMsg" role="status"></p>
+</form>
+</div></section>
+
+<section class="section"><div class="wrap faq-grid">
+<div><p class="eyebrow">Good questions</p><h2>Before you<br>sign anything.</h2>
+<img class="faq-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1000&q=80&auto=format&fit=crop" alt="Bright apartment living space" loading="lazy"></div>
+<div class="faq">
+<details><summary>How do you verify a home before listing it?</summary><p>We sight the title document, confirm the seller or landlord's authority to sell or let, check service-charge arrears and walk the property ourselves. Anything we cannot verify is labelled clearly on the listing.</p></details>
+<details><summary>Can I buy from outside Nigeria?</summary><p>Yes. Most diaspora clients view by live video tour, appoint a local lawyer for title search, and complete through staged payments. We coordinate surveyors, valuers and handover on the ground.</p></details>
+<details><summary>What extra costs should I budget for?</summary><p>Typically agency and legal fees, deed registration and consent fees where applicable, plus service charge for serviced estates. We give you a written cost breakdown before you make an offer.</p></details>
+<details><summary>Do rentals include service charge?</summary><p>Every rental card states whether service charge is included. Where it is separate, we show the annual figure upfront so you can compare homes fairly.</p></details>
+<details><summary>How fast can I view a home?</summary><p>Usually within 48 hours, often same day for vacant homes. Pick a slot in the viewing form and your agent confirms by phone or WhatsApp.</p></details>
+</div></div></section>
+
+<section class="cta-band">
+<img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1800&q=80&auto=format&fit=crop" alt="" loading="lazy">
+<div class="wrap cta-in"><h2>Your next address is<br>already on our list.</h2>
+<div><a class="btn btn-brass" href="#listings">Search homes</a><a class="btn btn-ghost" href="#viewing">Talk to an agent</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap footer-grid">
+<div class="footer-brand">
+<a class="brand light-brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#c9a35c"/><path d="M14 34 32 18l18 16" fill="none" stroke="#0e3b2e" stroke-width="5" stroke-linecap="round"/><path d="M22 32v16h20V32" fill="none" stroke="#0e3b2e" stroke-width="5" stroke-linecap="round"/></svg><span>Haven<em>View</em><small>REALTY</small></span></a>
+<p>Verified homes, honest pricing and one accountable agent from first viewing to keys.</p></div>
+<nav aria-label="Explore"><h3>Explore</h3><a href="#listings">Homes for sale</a><a href="#listings" data-mode-link="rent">Homes to rent</a><a href="#areas">Area guides</a><a href="#calculator">Mortgage planner</a></nav>
+<nav aria-label="Company"><h3>Company</h3><a href="#services">Services</a><a href="#agents">Our agents</a><a href="#viewing">Book a viewing</a><a href="#top">Sell with us</a></nav>
+<div><h3>Offices</h3><p>14 Admiralty Way, Lekki Phase 1, Lagos<br>3 Aguiyi Ironsi Street, Maitama, Abuja</p><p><a href="tel:+2348005550140">+234 800 555 0140</a><br><a href="mailto:hello@havenview.example">hello@havenview.example</a></p></div>
+</div>
+<div class="wrap footer-base"><p>© 2026 HavenView Realty. Prices are guide prices; confirm availability with your agent.</p><p>Mon–Sat · 8am–7pm</p></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
